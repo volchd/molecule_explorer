@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getElement, periodicTablePreview } from "./elements";
+import { elements, getElement, periodicTablePreview } from "./elements";
 
 describe("element data", () => {
   it("models Oxygen with the correct teaching counts", () => {
@@ -11,18 +11,29 @@ describe("element data", () => {
     expect(oxygen.shells.reduce((total, count) => total + count, 0)).toBe(8);
   });
 
-  it("shows the full periodic table while enabling only modeled atoms", () => {
-    const enabledSymbols = periodicTablePreview
-      .filter((element) => element.enabled)
-      .map((element) => element.symbol);
+  it("models every periodic table element for atom visualization", () => {
+    const modeledSymbols = Object.keys(elements);
 
-    expect(enabledSymbols).toEqual(["H", "C", "O"]);
+    expect(modeledSymbols).toHaveLength(118);
     expect(periodicTablePreview).toHaveLength(118);
+    expect(periodicTablePreview.every((element) => element.enabled)).toBe(true);
     expect(periodicTablePreview[periodicTablePreview.length - 1]).toMatchObject({
       atomicNumber: 103,
       symbol: "Lr",
       name: "Lawrencium"
     });
     expect(periodicTablePreview.some((element) => element.symbol === "Og")).toBe(true);
+  });
+
+  it("keeps visualization particle counts internally consistent", () => {
+    for (const element of Object.values(elements)) {
+      expect(element.protons).toBe(element.atomicNumber);
+      expect(element.neutrons).toBeGreaterThanOrEqual(0);
+      expect(element.shells.reduce((total, count) => total + count, 0)).toBe(
+        element.atomicNumber
+      );
+      expect(element.accent).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(element.facts.length).toBeGreaterThan(0);
+    }
   });
 });

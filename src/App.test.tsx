@@ -26,10 +26,16 @@ describe("Molecule Explorer app", () => {
     expect(orbital).toHaveClass("active");
   });
 
-  it("keeps unavailable elements disabled and selectable elements safe", () => {
+  it("keeps every periodic element selectable with safe atom counts", () => {
     render(<App />);
 
-    expect(screen.getByRole("button", { name: /helium coming later/i })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: /select helium/i }));
+    expect(screen.getByRole("heading", { name: "Helium" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Animated Helium atom")).toBeInTheDocument();
+    expect(screen.getByLabelText("Helium atom counts")).toHaveTextContent("2 protons");
+    expect(screen.getByLabelText("Helium atom counts")).toHaveTextContent("2 neutrons");
+    expect(screen.getByLabelText("Helium atom counts")).toHaveTextContent("2 electrons");
+
     fireEvent.click(screen.getByRole("button", { name: /select carbon/i }));
     expect(screen.getByRole("heading", { name: "Carbon" })).toBeInTheDocument();
     expect(screen.getByLabelText("Animated Carbon atom")).toBeInTheDocument();

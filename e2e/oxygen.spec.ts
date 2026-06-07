@@ -41,10 +41,16 @@ test("desktop atom frame excludes the selected element side panel", async ({ pag
   expect(Math.round(canvasBox!.width)).toBeLessThanOrEqual(901);
 });
 
-test("disabled elements communicate that breadth is deferred", async ({ page }) => {
+test("periodic elements are selectable with complete atom counts", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page.getByRole("button", { name: /Helium coming later/i })).toBeDisabled();
+  await page.getByRole("button", { name: /Select Helium/i }).click();
+  await expect(page.getByRole("heading", { name: "Helium" })).toBeVisible();
+  await expect(page.getByLabel("Animated Helium atom")).toBeVisible();
+  await expect(page.getByLabel("Helium atom counts")).toContainText("2 protons");
+  await expect(page.getByLabel("Helium atom counts")).toContainText("2 neutrons");
+  await expect(page.getByLabel("Helium atom counts")).toContainText("2 electrons");
+
   await page.getByRole("button", { name: /Select Carbon/i }).click();
   await expect(page.getByRole("heading", { name: "Carbon" })).toBeVisible();
   await expect(page.getByLabel("Animated Carbon atom")).toBeVisible();

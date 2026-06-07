@@ -55,6 +55,7 @@ export class AtomScene {
     rim.position.set(-4, 2, 3);
     this.scene.add(ambient, key, rim);
 
+    this.root.scale.setScalar(atomScale(element.shells));
     buildNucleus(this.root, this.materials, element);
     buildShells(this.shellGroup, this.materials.shell, element.shells);
     buildElectrons(this.electronGroup, this.electrons, this.materials.electron, element.shells);
@@ -258,6 +259,11 @@ function animateReaction(group: THREE.Group, t: number) {
 
 function shellRadius(shellIndex: number) {
   return 1.15 + shellIndex * 0.82;
+}
+
+function atomScale(shells: number[]) {
+  const outerRadius = shellRadius(shells.length - 1) + 0.65;
+  return Math.min(1, 3.75 / outerRadius);
 }
 
 function particleRadius(totalParticles: number) {
