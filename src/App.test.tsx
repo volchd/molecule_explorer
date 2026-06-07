@@ -10,6 +10,8 @@ describe("Molecule Explorer app", () => {
     expect(screen.getByText("You breathe Oxygen every minute.")).toBeInTheDocument();
     expect(screen.getByLabelText("Animated Oxygen atom")).toBeInTheDocument();
     expect(screen.getByLabelText("Atom model legend")).toBeInTheDocument();
+    expect(screen.getByLabelText("Element type color key")).toBeInTheDocument();
+    expect(screen.getByText("Reactive nonmetal")).toBeInTheDocument();
     expect(screen.getByText("Proton")).toBeInTheDocument();
     expect(screen.getByText("Electron")).toBeInTheDocument();
     expect(screen.getByTestId("scene-stub")).toBeInTheDocument();

@@ -51,6 +51,13 @@ button {
   z-index: 10;
 }
 
+.header-meta {
+  display: grid;
+  gap: 12px;
+  width: 220px;
+  min-width: 0;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -72,6 +79,32 @@ button {
   font-weight: 900;
 }
 
+.category-key {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  color: #4d5d70;
+  font-size: 0.68rem;
+  font-weight: 720;
+  line-height: 1.1;
+}
+
+.category-key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.category-swatch {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--type-border);
+  border-radius: 50%;
+  background: var(--type-color);
+}
+
 .table-strip {
   display: grid;
   grid-template-columns: repeat(18, minmax(34px, 1fr));
@@ -89,7 +122,7 @@ button {
   min-height: 36px;
   border: 1px solid #c8d4df;
   border-radius: 5px;
-  background: #ffffff;
+  background: var(--type-bg, #ffffff);
   color: #243242;
   cursor: pointer;
   display: grid;
@@ -97,6 +130,7 @@ button {
   justify-items: center;
   gap: 1px;
   padding: 4px 3px 3px;
+  box-shadow: inset 0 3px 0 var(--type-color, transparent);
   transition:
     transform 160ms ease,
     border-color 160ms ease,
@@ -111,7 +145,7 @@ button {
 
 .element-tile small {
   max-width: 100%;
-  color: #647386;
+  color: #526173;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -133,7 +167,7 @@ button {
 
 .element-tile:enabled:hover {
   transform: translateY(-2px);
-  border-color: #39a0ff;
+  border-color: var(--type-color, #39a0ff);
   box-shadow: 0 8px 20px rgba(27, 78, 120, 0.12);
 }
 
@@ -144,9 +178,71 @@ button {
 }
 
 .element-tile.selected {
-  border-color: #39a0ff;
-  color: #075a9c;
-  box-shadow: inset 0 0 0 2px rgba(57, 160, 255, 0.22);
+  border-color: var(--type-color, #39a0ff);
+  color: #17212f;
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--type-color, #39a0ff) 34%, transparent),
+    inset 0 3px 0 var(--type-color, transparent);
+}
+
+.category-alkali-metal {
+  --type-color: #c74c39;
+  --type-border: #e5a79d;
+  --type-bg: #fff0ed;
+}
+
+.category-alkaline-earth-metal {
+  --type-color: #c47a18;
+  --type-border: #e5bd82;
+  --type-bg: #fff5e6;
+}
+
+.category-transition-metal {
+  --type-color: #2e72af;
+  --type-border: #9fc4e4;
+  --type-bg: #edf6ff;
+}
+
+.category-post-transition-metal {
+  --type-color: #4d8065;
+  --type-border: #a9cdbc;
+  --type-bg: #eef9f3;
+}
+
+.category-metalloid {
+  --type-color: #7a62bf;
+  --type-border: #c4b8e8;
+  --type-bg: #f4f0ff;
+}
+
+.category-reactive-nonmetal {
+  --type-color: #1d8a80;
+  --type-border: #93cec7;
+  --type-bg: #ecfaf8;
+}
+
+.category-noble-gas {
+  --type-color: #945ba1;
+  --type-border: #d3b1dc;
+  --type-bg: #fbf0ff;
+}
+
+.category-lanthanide {
+  --type-color: #a95f31;
+  --type-border: #d8aa8c;
+  --type-bg: #fff2ea;
+}
+
+.category-actinide {
+  --type-color: #a0486f;
+  --type-border: #d9a7bc;
+  --type-bg: #fff0f6;
+}
+
+.category-unknown {
+  --type-color: #657180;
+  --type-border: #bac4ce;
+  --type-bg: #f1f4f7;
 }
 
 .experience {
@@ -413,6 +509,10 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .header-meta {
+    width: auto;
+  }
+
   .table-strip {
     grid-template-columns: repeat(18, 40px);
     grid-template-rows: repeat(9, 36px);
@@ -443,6 +543,11 @@ button {
 
   .brand {
     white-space: normal;
+  }
+
+  .category-key {
+    gap: 4px;
+    font-size: 0.58rem;
   }
 
   .table-strip {

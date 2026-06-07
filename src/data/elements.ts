@@ -1,4 +1,4 @@
-type ElementCategory =
+export type ElementCategory =
   | "alkali-metal"
   | "alkaline-earth-metal"
   | "transition-metal"
@@ -172,6 +172,7 @@ export type PeriodicTableElement = {
   atomicNumber: number;
   group: number;
   period: number;
+  category: ElementCategory;
   enabled: boolean;
 };
 
@@ -186,6 +187,32 @@ const categoryAccents: Record<ElementCategory, string> = {
   lanthanide: "#b66b47",
   actinide: "#9c4f6f",
   unknown: "#687386"
+};
+
+export const elementCategoryOrder: ElementCategory[] = [
+  "alkali-metal",
+  "alkaline-earth-metal",
+  "transition-metal",
+  "post-transition-metal",
+  "metalloid",
+  "reactive-nonmetal",
+  "noble-gas",
+  "lanthanide",
+  "actinide",
+  "unknown"
+];
+
+export const elementCategoryLabels: Record<ElementCategory, string> = {
+  "alkali-metal": "Alkali metal",
+  "alkaline-earth-metal": "Alkaline earth",
+  "transition-metal": "Transition metal",
+  "post-transition-metal": "Post-transition",
+  metalloid: "Metalloid",
+  "reactive-nonmetal": "Reactive nonmetal",
+  "noble-gas": "Noble gas",
+  lanthanide: "Lanthanide",
+  actinide: "Actinide",
+  unknown: "Unknown"
 };
 
 const elementFacts: Record<ElementSymbol, string[]> = {
@@ -824,6 +851,7 @@ export const periodicTablePreview: PeriodicTableElement[] = elementDefinitions.m
   name: definition.name,
   group: definition.group,
   period: definition.period,
+  category: definition.category,
   enabled: true
 }));
 

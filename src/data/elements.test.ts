@@ -20,9 +20,13 @@ describe("element data", () => {
     expect(periodicTablePreview[periodicTablePreview.length - 1]).toMatchObject({
       atomicNumber: 103,
       symbol: "Lr",
-      name: "Lawrencium"
+      name: "Lawrencium",
+      category: "actinide"
     });
     expect(periodicTablePreview.some((element) => element.symbol === "Og")).toBe(true);
+    expect(periodicTablePreview.find((element) => element.symbol === "O")?.category).toBe(
+      "reactive-nonmetal"
+    );
   });
 
   it("keeps visualization particle counts internally consistent", () => {
