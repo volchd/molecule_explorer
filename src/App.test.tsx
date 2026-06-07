@@ -1,0 +1,45 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { App } from "./App";
+
+describe("Molecule Explorer app", () => {
+  it("starts on Oxygen with facts and an animated scene host", () => {
+    render(<App />);
+
+    expect(screen.getByRole("heading", { name: "Oxygen" })).toBeInTheDocument();
+    expect(screen.getByText("You breathe Oxygen every minute.")).toBeInTheDocument();
+    expect(screen.getByLabelText("Animated Oxygen atom")).toBeInTheDocument();
+    expect(screen.getByLabelText("Atom model legend")).toBeInTheDocument();
+    expect(screen.getByText("Proton")).toBeInTheDocument();
+    expect(screen.getByText("Electron")).toBeInTheDocument();
+    expect(screen.getByTestId("scene-stub")).toBeInTheDocument();
+  });
+
+  it("switches between simple and orbital display modes", () => {
+    render(<App />);
+
+    const simple = screen.getByRole("button", { name: /simple/i });
+    const orbital = screen.getByRole("button", { name: /orbital/i });
+
+    expect(simple).toHaveClass("active");
+    fireEvent.click(orbital);
+    expect(orbital).toHaveClass("active");
+  });
+
+  it("keeps unavailable elements disabled and selectable elements safe", () => {
+    render(<App />);
+
+    expect(screen.getByRole("button", { name: /helium coming later/i })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: /select carbon/i }));
+    expect(screen.getByRole("heading", { name: "Carbon" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /select oxygen/i }));
+    expect(screen.getByRole("heading", { name: "Oxygen" })).toBeInTheDocument();
+  });
+
+  it("exposes the water reaction control for Oxygen", () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: /animate/i }));
+    expect(screen.getByText("2H2 + O2 -> 2H2O")).toBeInTheDocument();
+  });
+});
