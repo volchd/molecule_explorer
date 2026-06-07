@@ -32,6 +32,10 @@ describe("Molecule Explorer app", () => {
     expect(screen.getByRole("button", { name: /helium coming later/i })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: /select carbon/i }));
     expect(screen.getByRole("heading", { name: "Carbon" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Animated Carbon atom")).toBeInTheDocument();
+    expect(screen.getByLabelText("Carbon atom counts")).toHaveTextContent("6 protons");
+    expect(screen.getByLabelText("Carbon atom counts")).toHaveTextContent("6 neutrons");
+    expect(screen.getByLabelText("Carbon atom counts")).toHaveTextContent("6 electrons");
     fireEvent.click(screen.getByRole("button", { name: /select oxygen/i }));
     expect(screen.getByRole("heading", { name: "Oxygen" })).toBeInTheDocument();
   });

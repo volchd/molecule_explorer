@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-export function createAtomMaterials() {
+export function createAtomMaterials(accent = "#39a0ff") {
   return {
     proton: new THREE.MeshStandardMaterial({
       color: "#ff5f57",
@@ -15,18 +15,18 @@ export function createAtomMaterials() {
       metalness: 0.02
     }),
     electron: new THREE.MeshStandardMaterial({
-      color: "#66e2ff",
-      emissive: "#0e5e76",
+      color: accent,
+      emissive: accent,
       roughness: 0.25,
       metalness: 0.1
     }),
     shell: new THREE.MeshBasicMaterial({
-      color: "#7fc8ff",
+      color: accent,
       transparent: true,
       opacity: 0.24
     }),
     orbital: new THREE.PointsMaterial({
-      color: "#9fe6ff",
+      color: accent,
       size: 0.045,
       transparent: true,
       opacity: 0.36,

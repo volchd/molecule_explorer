@@ -1,16 +1,17 @@
 import { AlertTriangle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { AtomMode } from "../three/createOxygenScene";
-import { createOxygenScene } from "../three/createOxygenScene";
+import type { ElementModel } from "../data/elements";
+import { AtomScene, type AtomMode } from "../three/AtomScene";
 
 type AtomViewportProps = {
+  element: ElementModel;
   mode: AtomMode;
   reactionNonce: number;
 };
 
-export function AtomViewport({ mode, reactionNonce }: AtomViewportProps) {
+export function AtomViewport({ element, mode, reactionNonce }: AtomViewportProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
-  const sceneRef = useRef<ReturnType<typeof createOxygenScene> | null>(null);
+  const sceneRef = useRef<AtomScene | null>(null);
   const [sceneError, setSceneError] = useState(false);
 
   useEffect(() => {
@@ -22,7 +23,8 @@ export function AtomViewport({ mode, reactionNonce }: AtomViewportProps) {
     if (!host) return;
 
     try {
-      const scene = createOxygenScene();
+      setSceneError(false);
+      const scene = new AtomScene(element);
       scene.mount(host);
       scene.setMode(mode);
       sceneRef.current = scene;
@@ -34,7 +36,7 @@ export function AtomViewport({ mode, reactionNonce }: AtomViewportProps) {
       sceneRef.current?.dispose();
       sceneRef.current = null;
     };
-  }, []);
+  }, [element]);
 
   useEffect(() => {
     sceneRef.current?.setMode(mode);
@@ -47,7 +49,7 @@ export function AtomViewport({ mode, reactionNonce }: AtomViewportProps) {
   }, [reactionNonce]);
 
   return (
-    <section className="atom-stage" aria-label="Animated Oxygen atom">
+    <section className="atom-stage" aria-label={`Animated ${element.name} atom`}>
       <div ref={hostRef} className="atom-canvas">
         {import.meta.env.MODE === "test" ? <div data-testid="scene-stub" /> : null}
         {sceneError ? (
@@ -79,10 +81,10 @@ export function AtomViewport({ mode, reactionNonce }: AtomViewportProps) {
           <span>Orbital cloud</span>
         </div>
       </div>
-      <div className="atom-stats" aria-label="Oxygen atom counts">
-        <span>8 protons</span>
-        <span>8 neutrons</span>
-        <span>8 electrons</span>
+      <div className="atom-stats" aria-label={`${element.name} atom counts`}>
+        <span>{element.protons} protons</span>
+        <span>{element.neutrons} neutrons</span>
+        <span>{element.shells.reduce((total, count) => total + count, 0)} electrons</span>
       </div>
     </section>
   );

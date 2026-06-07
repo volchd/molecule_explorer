@@ -3,7 +3,7 @@ import { AtomViewport } from "./components/AtomViewport";
 import { LearningPanel } from "./components/LearningPanel";
 import { PeriodicTableHeader } from "./components/PeriodicTableHeader";
 import { getElement, type ElementSymbol } from "./data/elements";
-import type { AtomMode } from "./three/createOxygenScene";
+import type { AtomMode } from "./three/AtomScene";
 
 export function App() {
   const [selected, setSelected] = useState<ElementSymbol>("O");
@@ -15,7 +15,7 @@ export function App() {
     <main className="app-shell">
       <PeriodicTableHeader selected={selected} onSelect={setSelected} />
       <div className="experience">
-        <AtomViewport mode={mode} reactionNonce={reactionNonce} />
+        <AtomViewport element={element} mode={mode} reactionNonce={reactionNonce} />
         <LearningPanel
           element={element}
           mode={mode}

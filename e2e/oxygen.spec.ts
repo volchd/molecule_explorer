@@ -47,4 +47,8 @@ test("disabled elements communicate that breadth is deferred", async ({ page }) 
   await expect(page.getByRole("button", { name: /Helium coming later/i })).toBeDisabled();
   await page.getByRole("button", { name: /Select Carbon/i }).click();
   await expect(page.getByRole("heading", { name: "Carbon" })).toBeVisible();
+  await expect(page.getByLabel("Animated Carbon atom")).toBeVisible();
+  await expect(page.getByLabel("Carbon atom counts")).toContainText("6 protons");
+  await expect(page.getByLabel("Carbon atom counts")).toContainText("6 neutrons");
+  await expect(page.getByLabel("Carbon atom counts")).toContainText("6 electrons");
 });

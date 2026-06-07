@@ -1,6 +1,6 @@
 import { Atom, Droplets, RotateCcw, Sparkles } from "lucide-react";
 import type { ElementModel } from "../data/elements";
-import type { AtomMode } from "../three/createOxygenScene";
+import type { AtomMode } from "../three/AtomScene";
 
 type LearningPanelProps = {
   element: ElementModel;
