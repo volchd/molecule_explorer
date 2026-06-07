@@ -33,7 +33,8 @@ describe("element data", () => {
         element.atomicNumber
       );
       expect(element.accent).toMatch(/^#[0-9a-f]{6}$/i);
-      expect(element.facts.length).toBeGreaterThan(0);
+      expect(element.facts.length).toBeGreaterThanOrEqual(3);
+      expect(element.facts.length).toBeLessThanOrEqual(4);
     }
   });
 });
