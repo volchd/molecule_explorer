@@ -52,3 +52,5 @@ export function createAtomMaterials(accent = "#39a0ff") {
     })
   };
 }
+
+export type AtomMaterialSet = ReturnType<typeof createAtomMaterials>;
