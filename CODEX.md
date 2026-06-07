@@ -25,8 +25,11 @@ The dev server binds to `127.0.0.1`. E2E tests target `http://127.0.0.1:5173` an
 - `src/components/PeriodicTableHeader.tsx`: selectable and disabled periodic table tiles.
 - `src/components/AtomViewport.tsx`: React wrapper around the Three.js atom scene, legend, and atom counts.
 - `src/components/LearningPanel.tsx`: selected element facts, mode controls, and reaction controls.
-- `src/three/AtomScene.ts`: Three.js scene lifecycle, camera, lights, nucleus/shell/electron/orbital/reaction geometry, animation loop, and disposal.
-- `src/three/atomMaterials.ts`: shared Three.js material factory and atom color constants.
+- `src/three/AtomScene.ts`: Three.js scene lifecycle, camera, lights, resize handling, mode switching, animation loop, and disposal.
+- `src/three/atomModel.ts`: atom scene graph construction for nucleus particles, shell paths, electrons, and orbital cloud.
+- `src/three/atomGeometry.ts`: reusable atom sizing, seeded noise, and nucleus position math.
+- `src/three/reactions/waterReaction.ts`: Oxygen water reaction scene objects and animation.
+- `src/three/atomMaterials.ts`: shared Three.js material factory, exported material type, and atom color constants.
 - `src/test/setup.ts`: Vitest DOM matcher setup.
 - `e2e/oxygen.spec.ts`: Playwright smoke coverage for desktop and mobile.
 
@@ -42,7 +45,8 @@ The dev server binds to `127.0.0.1`. E2E tests target `http://127.0.0.1:5173` an
 ## Editing Notes
 
 - Keep atom data changes in `src/data/elements.ts`; UI should consume `ElementModel` rather than duplicating element facts or counts.
-- Keep Three.js rendering changes in `src/three/AtomScene.ts` and material/color changes in `src/three/atomMaterials.ts`.
+- Keep Three.js lifecycle/orchestration changes in `src/three/AtomScene.ts`.
+- Keep atom construction changes in `src/three/atomModel.ts`, geometry/math changes in `src/three/atomGeometry.ts`, reaction-specific changes under `src/three/reactions/`, and material/color changes in `src/three/atomMaterials.ts`.
 - The React test environment skips real WebGL rendering in `AtomViewport`, so scene rendering changes usually need either focused material tests or browser/E2E verification.
 - Use existing CSS classes in `src/styles.css` before adding new layout abstractions.
 - Do not edit generated output in `dist/` for source changes; rebuild it with `bun run build` when needed.
