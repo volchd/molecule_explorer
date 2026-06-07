@@ -1,7 +1,7 @@
 :root {
   color: #17212f;
   background: #f7fafc;
-  --header-height: 87px;
+  --header-height: 382px;
   --side-panel-width: 380px;
   --atom-proton-color: #ff5f57;
   --atom-neutron-color: #f4d35e;
@@ -39,10 +39,10 @@ button {
 
 .periodic-header {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  align-items: center;
-  gap: 18px;
-  padding: 14px 18px;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding: 12px 14px;
   border-bottom: 1px solid #d8e1ea;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
@@ -56,6 +56,7 @@ button {
   align-items: center;
   gap: 10px;
   min-width: 0;
+  padding-top: 4px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -73,23 +74,29 @@ button {
 
 .table-strip {
   display: grid;
-  grid-template-columns: repeat(10, minmax(58px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(18, minmax(34px, 1fr));
+  grid-template-rows: repeat(9, 36px);
+  grid-auto-flow: dense;
+  gap: 3px;
   min-width: 0;
+  overflow-x: auto;
+  padding-bottom: 2px;
 }
 
 .element-tile {
+  position: relative;
   min-width: 0;
-  min-height: 58px;
+  min-height: 36px;
   border: 1px solid #c8d4df;
-  border-radius: 8px;
+  border-radius: 5px;
   background: #ffffff;
   color: #243242;
   cursor: pointer;
   display: grid;
-  align-content: center;
+  align-content: end;
   justify-items: center;
-  gap: 2px;
+  gap: 1px;
+  padding: 4px 3px 3px;
   transition:
     transform 160ms ease,
     border-color 160ms ease,
@@ -97,19 +104,31 @@ button {
 }
 
 .element-tile span {
-  font-size: 1.25rem;
+  font-size: 0.86rem;
   font-weight: 850;
   line-height: 1;
 }
 
 .element-tile small {
   max-width: 100%;
-  padding: 0 4px;
   color: #647386;
-  font-size: 0.68rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.atomic-number {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 0.46rem;
+  font-weight: 760;
+  line-height: 1;
+}
+
+.element-name {
+  font-size: 0.43rem;
+  line-height: 1;
 }
 
 .element-tile:enabled:hover {
@@ -386,12 +405,17 @@ button {
 }
 
 @media (max-width: 900px) {
+  :root {
+    --header-height: 408px;
+  }
+
   .periodic-header {
     grid-template-columns: 1fr;
   }
 
   .table-strip {
-    grid-template-columns: repeat(5, minmax(54px, 1fr));
+    grid-template-columns: repeat(18, 40px);
+    grid-template-rows: repeat(9, 36px);
   }
 
   .experience {
@@ -409,6 +433,10 @@ button {
 }
 
 @media (max-width: 520px) {
+  :root {
+    --header-height: 336px;
+  }
+
   .periodic-header {
     padding: 12px;
   }
@@ -418,14 +446,27 @@ button {
   }
 
   .table-strip {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(18, minmax(0, 1fr));
+    grid-template-rows: repeat(9, 28px);
+    gap: 2px;
   }
 
   .element-tile {
-    min-height: 54px;
+    min-height: 28px;
+    padding: 4px 1px 3px;
   }
 
-  .element-tile small {
+  .element-tile span {
+    font-size: 0.62rem;
+  }
+
+  .atomic-number {
+    top: 1px;
+    left: 2px;
+    font-size: 0.34rem;
+  }
+
+  .element-name {
     display: none;
   }
 

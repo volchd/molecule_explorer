@@ -11,12 +11,18 @@ describe("element data", () => {
     expect(oxygen.shells.reduce((total, count) => total + count, 0)).toBe(8);
   });
 
-  it("keeps the first slice narrow while showing future table breadth", () => {
+  it("shows the full periodic table while enabling only modeled atoms", () => {
     const enabledSymbols = periodicTablePreview
       .filter((element) => element.enabled)
       .map((element) => element.symbol);
 
     expect(enabledSymbols).toEqual(["H", "C", "O"]);
-    expect(periodicTablePreview.some((element) => !element.enabled)).toBe(true);
+    expect(periodicTablePreview).toHaveLength(118);
+    expect(periodicTablePreview[periodicTablePreview.length - 1]).toMatchObject({
+      atomicNumber: 103,
+      symbol: "Lr",
+      name: "Lawrencium"
+    });
+    expect(periodicTablePreview.some((element) => element.symbol === "Og")).toBe(true);
   });
 });
